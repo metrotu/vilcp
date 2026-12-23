@@ -1,7 +1,7 @@
 // Comment tool. Notes stay in this browser until the person sends them by WhatsApp, email or copy.
 (() => {
   const KEY = 'maqueta-comentarios';
-  const CAPS = { oscuras: 'A oscuras', hilo: 'El hilo', punta: 'Punta seca', horizonte: 'Horizonte', contacto: 'Contacto', is0: 'A oscuras', is1: 'El hilo', is2: 'Punta seca', is3: 'Horizonte' };
+  const CAPS = { oscuras: 'A oscuras', hilo: 'El hilo', punta: 'Punta seca', horizonte: 'Horizonte', obras: 'Todas las obras', sobre: 'Sobre Vilma', contacto: 'Contacto', is0: 'A oscuras', is1: 'El hilo', is2: 'Punta seca', is3: 'Horizonte' };
   let data = { notes: [] }, picking = false, draft = null, open = false, shared = false;
   const load = () => { try { data = { notes: [], ...JSON.parse(localStorage.getItem(KEY)) }; } catch {} };
   const save = () => { if (shared) return; try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
@@ -34,7 +34,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #F2A900;outline-of
 .card{background:#fff;border-radius:14px;box-shadow:0 2px 20px rgba(0,0,0,.45);padding:18px;width:min(400px,100%);max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto}
 h2{font:700 19px/1.3 system-ui,sans-serif;margin:0 0 6px}p{margin:0 0 12px}.w{color:#4b5560;font-size:14px}
 textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,sans-serif;border:1px solid #6b7580;border-radius:9px;margin-bottom:10px;resize:vertical;color:#1a1a1a;background:#fff}
-.row{display:flex;flex-wrap:wrap;gap:8px}ol{margin:0 0 14px;padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #d5dae0;overflow-wrap:anywhere}li button{min-height:44px;padding:0 10px;border:0;color:#1456B8;background:none}li .row{margin-left:-10px}` }));
+.row{display:flex;flex-wrap:wrap;gap:8px}ol{margin:0 0 14px;padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #d5dae0;overflow-wrap:anywhere}li button{min-height:44px;padding:0 10px;border:0;color:#1456B8;background:none}li .row{margin-left:-10px}@media(max-width:760px){.hi{padding:12px 14px;font-size:15px}.hi p{margin-bottom:8px}.hi .w{font-size:13px;line-height:1.35}.hi h2{font-size:17px}}` }));
   const pins = h('div', { className: 'pins' }), ui = h('div', { className: 'ui' });
   root.append(pins, ui);
 
@@ -136,9 +136,9 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
   let seen; try { seen = localStorage.getItem(KEY + '-visto'); } catch {}
   if (!seen && !shared && !data.notes.length) {
     const close = () => { try { localStorage.setItem(KEY + '-visto', '1'); } catch {} render(); };
-    ui.prepend(h('div', { className: 'card' }, h('h2', { textContent: 'Esta es una maqueta de tu sitio' }),
-      h('p', { textContent: 'Recórrela y dinos qué cambiarías. Pulsa Comentar y toca una foto o un texto. Al terminar, pulsa Ver y enviar.' }),
-      h('p', { className: 'w', textContent: 'Las imágenes son copias pequeñas y algunos títulos son provisionales. Las obras marcadas como «Obra reservada» esperan tu autorización para mostrarse en una página pública.' }),
+    ui.prepend(h('div', { className: 'card hi' }, h('h2', { textContent: 'Esta es una maqueta de tu sitio' }),
+      h('p', { textContent: 'Pulsa Comentar y toca lo que quieras cambiar. Al terminar, pulsa Ver y enviar.' }),
+      h('p', { className: 'w', textContent: 'Imágenes y títulos provisionales. Las «obras reservadas» esperan tu autorización.' }),
       h('button', { className: 'main', textContent: 'Empezar', onclick: close })));
   }
 })();
