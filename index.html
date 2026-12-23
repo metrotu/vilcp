@@ -90,7 +90,7 @@ figure{margin:0}figure img{display:block;width:100%}figcaption{padding-top:12px;
 <dialog class="vw" ref="{{ dlg }}" aria-label="Obra ampliada" onKeyDown="{{ vkey }}"><div class="vw-t"><span>{{ v.count }}</span><button type="button" class="vw-b" aria-label="Cerrar" onClick="{{ vclose }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><img loading="lazy" class="vw-i" src="{{ v.src }}" alt="{{ v.alt }}"><div class="vw-f"><span aria-live="polite"><strong style="font-weight: 600">{{ v.t }}</strong><br>{{ v.m }}</span><div style="display: flex; gap: 8px"><button type="button" class="vw-b" aria-label="Obra anterior" onClick="{{ vprev }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button><button type="button" class="vw-b" aria-label="Obra siguiente" onClick="{{ vnext }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button></div></div></dialog>
 </div>
 </template>
-<script src="runtime.js"></script>
+<script src="runtime.js?v=18113da5"></script>
 <script>
 class Component extends DCLogic {
   state = { s: 0, k: 0, v: 0, g: 0, gap: 1, x: '40%', y: '50%', n: 1, on: true };
@@ -173,6 +173,6 @@ class Component extends DCLogic {
 
 mount(Component);
 </script>
-<script src="comentarios.js" defer></script>
+<script src="comentarios.js?v=4b4853e8" defer></script>
 </body>
 </html>
