@@ -36,7 +36,7 @@ h2{font:700 19px/1.3 system-ui,sans-serif;margin:0 0 6px}p{margin:0 0 12px}.w{co
 textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,sans-serif;border:1px solid #6b7580;border-radius:9px;margin-bottom:10px;resize:vertical;color:#1a1a1a;background:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px}ol{margin:0 0 14px;padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #d5dae0;overflow-wrap:anywhere}li button{min-height:44px;padding:0 10px;border:0;color:#1456B8;background:none}li .row{margin-left:-10px}@media(max-width:999px){.ui{left:0;right:0;bottom:0;align-items:stretch}.ui .card{margin:0 12px;width:auto}.bar{flex-wrap:nowrap;border-radius:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -1px 8px rgba(0,0,0,.35)}.bar span{flex:1;padding:0;font-size:14px;line-height:1.25}.bar button{padding:0 12px;font-size:15px;white-space:nowrap}.ui.top{top:20px;bottom:auto;align-items:center}}` }));
   // On phones and tablets the bar has its own strip at the bottom, so the doors and chapter names stay clear of it.
-  document.head.append(h('style', { textContent: '@media(max-width:999px){.doors{--h:clamp(240px,min(125vw,100svh - 358px),700px)}body{padding-bottom:56px}}' }));
+  document.head.append(h('style', { textContent: '@media(max-width:999px){.doors{--h:clamp(240px,min(125vw,100svh - 358px),700px)}.p2 .op{--f:clamp(40px,calc((var(--h) + 70px - var(--w)/1.2327)/1.96),min(calc(var(--w)*.28),96px))}body{padding-bottom:56px}}' }));
   const pins = h('div', { className: 'pins' }), ui = h('div', { className: 'ui' });
   root.append(pins, ui);
 
