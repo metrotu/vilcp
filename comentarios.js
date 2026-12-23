@@ -34,7 +34,9 @@ button:focus-visible,textarea:focus-visible{outline:3px solid #F2A900;outline-of
 .card{background:#fff;border-radius:14px;box-shadow:0 2px 20px rgba(0,0,0,.45);padding:18px;width:min(400px,100%);max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto}
 h2{font:700 19px/1.3 system-ui,sans-serif;margin:0 0 6px}p{margin:0 0 12px}.w{color:#4b5560;font-size:14px}
 textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,sans-serif;border:1px solid #6b7580;border-radius:9px;margin-bottom:10px;resize:vertical;color:#1a1a1a;background:#fff}
-.row{display:flex;flex-wrap:wrap;gap:8px}ol{margin:0 0 14px;padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #d5dae0;overflow-wrap:anywhere}li button{min-height:44px;padding:0 10px;border:0;color:#1456B8;background:none}li .row{margin-left:-10px}@media(max-width:760px){.hi{padding:12px 14px;font-size:15px}.hi p{margin-bottom:8px}.hi .w{font-size:13px;line-height:1.35}.hi h2{font-size:17px}}` }));
+.row{display:flex;flex-wrap:wrap;gap:8px}ol{margin:0 0 14px;padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #d5dae0;overflow-wrap:anywhere}li button{min-height:44px;padding:0 10px;border:0;color:#1456B8;background:none}li .row{margin-left:-10px}@media(max-width:999px){.ui{left:0;right:0;bottom:0;align-items:stretch}.ui .card{margin:0 12px;width:auto}.bar{flex-wrap:nowrap;border-radius:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -1px 8px rgba(0,0,0,.35)}.bar span{flex:1;padding:0;font-size:14px;line-height:1.25}.bar button{padding:0 12px;font-size:15px;white-space:nowrap}.ui.top{top:20px;bottom:auto;align-items:center}}` }));
+  // On phones and tablets the bar has its own strip at the bottom, so the doors and chapter names stay clear of it.
+  document.head.append(h('style', { textContent: '@media(max-width:999px){.doors{--h:clamp(240px,min(125vw,100svh - 352px),700px)}body{padding-bottom:56px}}' }));
   const pins = h('div', { className: 'pins' }), ui = h('div', { className: 'ui' });
   root.append(pins, ui);
 
@@ -46,7 +48,8 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
   const find = (at) => { const [k, p] = at.split(':'); if (!/^\w*$/.test(k)) return null;
     let e = k ? document.querySelector(`[data-cap="${k}"], section[id="${k}"]`) : document.getElementById('app') || document.body;
     for (const i of p ? p.split('.') : []) e = e?.children[+i]; return e; };
-  const describe = (el) => { const a = anchorOf(el), f = el.closest('figure'), alt = el.localName === 'img' && el.alt, txt = !f && !alt && el.children.length < 4 && el.textContent.trim().replace(/\s+/g, ' ');
+  const describe = (el) => { const a = anchorOf(el), f = el.closest('figure'), alt = el.localName === 'img' && el.alt, b = el.closest('button') || el, door = b.matches('.door') && 'Puerta ' + b.querySelector('.t').textContent;
+    const txt = door || (!f && !alt && b.children.length < 4 && b.textContent.trim().replace(/\s+/g, ' '));
     return [a && CAPS[a.dataset.cap || a.id], f?.querySelector('strong')?.textContent || alt || (txt && (txt.length > 50 ? txt.slice(0, 50) + '…' : txt))].filter(Boolean).join(', ') || 'Página'; };
   const show = (n) => {
     const room = n.at.match(/^is(\d)/); if (room && !document.querySelector(`[data-cap="is${room[1]}"]`)) document.querySelectorAll('.door')[room[1]]?.click();
@@ -117,7 +120,7 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
         h('button', { textContent: 'Enviar por correo', onclick: () => { location.href = 'mailto:?subject=' + encodeURIComponent('Comentarios sobre la maqueta') + '&body=' + encodeURIComponent(message().replace(/\*/g, '').replace(/\n/g, '\r\n')); } }),
         h('button', { textContent: 'Copiar todo', onclick: copy }));
       ui.append(h('div', { className: 'card' }, h('h2', { textContent: shared ? 'Comentarios recibidos' : 'Tus comentarios' }),
-        h('p', { className: 'w', textContent: shared ? 'Los números muestran dónde va cada comentario.' : n ? 'Están guardados solo en este dispositivo. Envíalos cuando termines.' : 'Pulsa Comentar y toca lo que quieras cambiar, o añade un comentario general.' }),
+        h('p', { className: 'w', textContent: shared ? 'Los números muestran dónde va cada comentario.' : n ? 'Están guardados solo en este dispositivo. Envíalos cuando termines.' : 'Pulsa Comentar y toca lo que quieras cambiar, o añade un comentario general. Las imágenes y los títulos son provisionales, y las «obras reservadas» esperan tu autorización.' }),
         h('ol', {}, ...data.notes.map((c, i) => h('li', {}, h('div', { className: 'w', textContent: `${i + 1}. ${c.where || 'En general'}` }), h('div', { textContent: c.text }),
           h('div', { className: 'row' }, ...(c.at ? [h('button', { textContent: 'Ver', onclick: () => show(c) })] : []), ...(shared ? [] : [h('button', { textContent: 'Editar', onclick: () => edit(c) }), h('button', { textContent: 'Borrar', onclick: () => { data.notes.splice(i, 1); save(); render(); } })]))))),
         ...(shared ? [] : [h('div', { className: 'row', style: 'margin-bottom:12px' }, h('button', { textContent: 'Añadir comentario general', onclick: () => edit({ where: '', text: '' }) })), ...(n ? [send] : [])])));
@@ -125,6 +128,7 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
     const bar = h('div', { className: 'bar' });
     if (picking) bar.append(h('span', { textContent: 'Toca lo que quieras cambiar' }), h('button', { textContent: 'Salir', onclick: () => { picking = false; render(); } }));
     else {
+      if (!shared && !n && !open) bar.append(h('span', { textContent: 'Maqueta: dinos qué cambiarías' }));
       if (!shared) bar.append(h('button', { className: 'main', textContent: 'Comentar', onclick: () => { picking = true; open = false; render(); } }));
       bar.append(h('button', { textContent: open ? 'Cerrar' : n ? (shared ? `Comentarios (${n})` : `Ver y enviar (${n})`) : 'Mis comentarios', 'aria-expanded': String(open), onclick: () => { open = !open; render(); } }));
     }
@@ -133,12 +137,4 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
   addEventListener('pageshow', (e) => { if (e.persisted && !shared) { load(); render(); } });
   addEventListener('hashchange', () => { if (/^#notas=/.test(location.hash)) location.reload(); });
   render();
-  let seen; try { seen = localStorage.getItem(KEY + '-visto'); } catch {}
-  if (!seen && !shared && !data.notes.length) {
-    const close = () => { try { localStorage.setItem(KEY + '-visto', '1'); } catch {} render(); };
-    ui.prepend(h('div', { className: 'card hi' }, h('h2', { textContent: 'Esta es una maqueta de tu sitio' }),
-      h('p', { textContent: 'Pulsa Comentar y toca lo que quieras cambiar. Al terminar, pulsa Ver y enviar.' }),
-      h('p', { className: 'w', textContent: 'Imágenes y títulos provisionales. Las «obras reservadas» esperan tu autorización.' }),
-      h('button', { className: 'main', textContent: 'Empezar', onclick: close })));
-  }
 })();
