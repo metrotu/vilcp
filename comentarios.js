@@ -1,7 +1,7 @@
 // Comment tool. Notes stay in this browser until the person sends them by WhatsApp, email or copy.
 (() => {
   const KEY = 'maqueta-comentarios';
-  const CAPS = { oscuras: 'A oscuras', hilo: 'El hilo', punta: 'Punta seca', horizonte: 'Horizonte', obras: 'Todas las obras', sobre: 'Sobre mí', contacto: 'Contacto', is0: 'A oscuras', is1: 'El hilo', is2: 'Punta seca', is3: 'Horizonte' };
+  const CAPS = { oscuras: 'A oscuras', hilo: 'El hilo', punta: 'Punta seca', horizonte: 'Horizonte', obras: 'Mis obras', sobre: 'Sobre mí', contacto: 'Contacto', is0: 'A oscuras', is1: 'El hilo', is2: 'Punta seca', is3: 'Horizonte' };
   let data = { notes: [] }, picking = false, draft = null, open = false, shared = false;
   const load = () => { try { data = { notes: [], ...JSON.parse(localStorage.getItem(KEY)) }; } catch {} };
   const save = () => { if (shared) return; try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
