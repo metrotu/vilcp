@@ -56,7 +56,7 @@ function block(t, scope) {
 function mount(Component) {
   const c = new Component(), kids = [...document.getElementById('tpl').content.childNodes].map((n) => make(n, c.renderVals()));
   document.getElementById('app').append(...kids.flatMap((k) => k.nodes));
-  c.draw = () => { const s = c.renderVals(); kids.forEach((k) => k.update(s)); };
+  c.draw = () => { const s = c.renderVals(); kids.forEach((k) => k.update(s)); c.componentDidUpdate?.(); };
   c.componentDidMount?.();
   // The browser looked for #capítulo before the page existed.
   if (/^#[a-z]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
