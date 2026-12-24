@@ -112,11 +112,11 @@ figure img{height:auto}.vh{position:absolute;width:1px;height:1px;overflow:hidde
 .big{display:inline-flex;align-items:center;gap:12px;color:#D9A24A;font-size:clamp(20px,2.13vw,38px);line-height:1.4;text-decoration:none}
 .bk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px;margin-top:clamp(64px,7vw,120px)}.bk button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:clamp(24px,2.7vw,50px);line-height:1.2;white-space:nowrap;cursor:pointer;transition:opacity .25s}.bk button:hover{opacity:.7}.bk .j{font-weight:300;font-size:clamp(28px,3.2vw,60px)}.bk .u{font-size:clamp(20px,2.2vw,42px)}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px 88px}
-.vw{--vb:#090909;--vi:#F3E3C4;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--vb);color:var(--vi);font:400 17px/1.5 Figtree,sans-serif}.vw::backdrop{background:#070605}.vw.g1{--vb:#E4E3E0;--vi:#241A17}.vw.g2{--vb:#1C2320;--vi:#E6E4DC}.vw.g3{--vb:#17124A;--vi:#EDE8F4}
-.vw-p{position:absolute;inset:0;overflow:hidden;cursor:zoom-in;touch-action:pinch-zoom}.vw-i{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.65,0,.15,1)}.near{cursor:zoom-out;touch-action:none}.near .vw-i{transform:scale(var(--zoom,2.6))}
+.vw{outline:none;--vb:#090909;--vi:#F3E3C4;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--vb);color:var(--vi);font:400 17px/1.5 Figtree,sans-serif}.vw::backdrop{background:#070605}.vw.g1{--vb:#E4E3E0;--vi:#241A17}.vw.g2{--vb:#1C2320;--vi:#E6E4DC}.vw.g3{--vb:#17124A;--vi:#EDE8F4}
+.vw-p{position:absolute;inset:0;overflow:hidden;cursor:zoom-in;touch-action:pinch-zoom}.vw-i,.vw-s{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.vw-i{opacity:0;transition:transform .45s cubic-bezier(.65,0,.15,1),opacity .2s}.there .vw-i{opacity:1}.there .vw-s{visibility:hidden;transition:visibility 0s .2s}.near{cursor:zoom-out;touch-action:none}.near .vw-i{transform:scale(var(--zoom,2.6))}
 .vw-t,.vw-f{position:absolute;z-index:1;left:0;right:0;padding:18px;display:flex;gap:16px 32px;justify-content:space-between;pointer-events:none}.vw-t{top:0;align-items:flex-start}.vw-f{bottom:0;align-items:flex-end}.vw-t>span,.vw-f>span{padding:8px 14px;background:var(--vb);transition:opacity .3s}.near~* span{opacity:0}.near~* [aria-pressed=true] svg{clip-path:inset(44% 0)}
-@media(max-width:600px){.vw-i{box-sizing:border-box;padding:76px 0 128px}.vw-f{flex-wrap:wrap;gap:4px;justify-content:flex-end}.vw-f>span{flex:1 0 100%;box-sizing:border-box;padding:8px 6px}}
-.vw-b{width:52px;height:52px;border:0;background:var(--vb);color:inherit;cursor:pointer;pointer-events:auto;display:grid;place-items:center}html:has(.vw[open]){overflow:hidden}.vw[open]{animation:in .3s ease-out}.vw[open]::backdrop{animation:in .3s ease-out}
+@media(max-width:600px){.vw-i,.vw-s{box-sizing:border-box;padding:76px 0 128px}.vw-f{flex-wrap:wrap;gap:4px;justify-content:flex-end}.vw-f>span{flex:1 0 100%;box-sizing:border-box;padding:8px 6px}}
+.vw-b{width:52px;height:52px;border:0;background:var(--vb);color:inherit;cursor:pointer;pointer-events:auto;display:grid;place-items:center}html:has(.vw[open]){overflow:hidden}.vw[open]{animation:in .16s ease-out}.vw[open] .vw-p{animation:in .34s ease-out .08s both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:760px){.z-row{display:block;height:auto;padding:0;overflow:visible}.z-row figure{width:auto!important;height:auto;padding:24px 24px 36px;background:linear-gradient(#DCD5E8 0 calc(24px + var(--f)*(100vw - 48px)/var(--r)),#17124A 0)}.z-row figure img{position:static;height:auto!important}.z-row figcaption{position:static!important;padding-top:14px}.z-nav{display:none!important}.lampb{position:static!important;margin:0 24px 40px}.bk{flex-wrap:nowrap;gap:8px}.bk button{font-size:min(19px,5vw)}.bk .j{font-size:min(20px,5.2vw);font-weight:400}.bk .u{font-size:min(15px,3.95vw)}.rm{padding-top:32px;padding-bottom:64px}.end{padding-top:60px}.pun,.two{display:block}.pun figure{margin-bottom:32px}.two>div+div{margin-top:44px}
 .r3 .z-row{height:auto}.r3 .zm{position:static;height:auto}.r3 .bar{height:auto!important;padding-top:32px;padding-bottom:28px}#obras{padding-left:12px;padding-right:12px}#obras .h{margin:0 12px 24px}.cs{gap:8px}.cs button{position:relative}.cs span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cs img{margin:0}}
@@ -139,14 +139,14 @@ figure img{height:auto}.vh{position:absolute;width:1px;height:1px;overflow:hidde
 <section id="obras" class="pad rm end" style="background: #24180D"><h2 class="h u">Mis obras</h2><div class="cs"><sc-for list="{{ sheet }}" as="q" hint-placeholder-count="14"><button type="button" onClick="{{ q.open }}" style="--r: {{ q.r }}"><img loading="lazy" src="{{ q.small }}" alt="" loading="lazy" style="aspect-ratio: {{ q.r }}"><span>{{ q.t }}</span></button></sc-for></div></section>
 <section id="sobre" class="pad rm end" style="background: #C78E3F; color: #120B04"><h2 class="h u">Sobre mí</h2><div class="two"><div><p class="lead" style="margin-bottom: 24px; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.35">Miro lo cotidiano, el cuerpo y la memoria de&nbsp;forma crítica y poética.</p><p style="margin: 0; font-size: 19px; max-width: 660px">Nací en República Dominicana en 1973 y soy artista visual y abogada. Me formé en la Escola de Fotografía Gris Art de Barcelona, donde cursé estudios de Fotografía Profesional y Procesos Creativos. Mi práctica se ha enriquecido con diplomados y talleres en filosofía de la imagen, portafolio fotográfico y fotografía avanzada.</p></div><div><h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 500">Exposición</h3><p style="margin: 0 0 4px; font-size: 19px"><strong style="font-weight: 600">Cuerpos en Tránsito</strong>, 2026</p><p style="margin: 0; font-size: 19px">Participé en esta exposición colectiva con mi obra «El poder silencioso de la gracia», junto a Isis Martínez y Aris&nbsp;D’Orville. La curaduría fue de Guadalupe Casasnovas. Inauguramos el 1 de septiembre en el Centro Cultural Amaya, Santo Domingo, dentro de la XII edición de Photoimagen.</p></div></div></section>
 <section id="contacto" class="pad" style="background: #070605; padding-top: 96px; padding-bottom: 48px"><p style="margin: 0 0 14px; font-size: clamp(16px, 1.25vw, 17px); font-weight: 500; text-wrap: balance">Como nos recuerda la comunidad purépecha:</p><h2 class="j fin" style="margin: 0 0 72px; font-size: clamp(42px, 6.4vw, 92px); line-height: 1.05">Se hila, se deshila y se vuelve a hilar.</h2><div style="display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between"><a class="u big" href="https://www.instagram.com/vilcp/">Instagram<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"></path></svg></a><span class="u big">[Mi correo]</span></div><nav class="bk" aria-label="Volver a las puertas"><button type="button" class="u" onClick="{{ back0 }}">A oscuras</button><button type="button" class="j" onClick="{{ back1 }}">El hilo</button><button type="button" class="o" onClick="{{ back2 }}">Punta seca</button><button type="button" class="b" onClick="{{ back3 }}">Horizonte</button></nav><p style="margin: 40px 0 0">Algunos títulos son provisionales</p></section>
-<dialog class="vw g{{ g }}" ref="{{ dlg }}" aria-label="Obra ampliada" onKeyDown="{{ vkey }}"><div class="vw-p {{ near }}" onClick="{{ press }}" onPointerDown="{{ hold }}" onPointerMove="{{ drag }}" onPointerUp="{{ loose }}"><img loading="lazy" class="vw-i" src="{{ v.src }}" alt="{{ v.alt }}"></div><div class="vw-t"><span>{{ v.count }}</span><button type="button" class="vw-b" aria-label="Cerrar" onClick="{{ vclose }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><div class="vw-f"><span aria-live="polite"><strong style="font-weight: 600">{{ v.t }}</strong><br>{{ v.m }}</span><div style="display: flex; gap: 8px"><button type="button" class="vw-b" aria-label="Acercar" aria-pressed="{{ close }}" onClick="{{ closer }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg></button><button type="button" class="vw-b" aria-label="Obra anterior" onClick="{{ vprev }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button><button type="button" class="vw-b" aria-label="Obra siguiente" onClick="{{ vnext }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button></div></div></dialog>
+<dialog tabindex="-1" class="vw g{{ g }}" ref="{{ dlg }}" aria-label="Obra ampliada" onKeyDown="{{ vkey }}" onClose="{{ closed }}"><div class="vw-p {{ near }} {{ there }}" onClick="{{ press }}" onPointerDown="{{ hold }}" onPointerMove="{{ drag }}" onPointerUp="{{ loose }}"><img loading="lazy" class="vw-s" src="{{ v.small }}" alt=""><img loading="lazy" class="vw-i" src="{{ v.src }}" alt="{{ v.alt }}"></div><div class="vw-t"><span>{{ v.count }}</span><button type="button" class="vw-b" aria-label="Cerrar" onClick="{{ vclose }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div><div class="vw-f"><span aria-live="polite"><strong style="font-weight: 600">{{ v.t }}</strong><br>{{ v.m }}</span><div style="display: flex; gap: 8px"><button type="button" class="vw-b" aria-label="Acercar" aria-pressed="{{ close }}" onClick="{{ closer }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg></button><button type="button" class="vw-b" aria-label="Obra anterior" onClick="{{ vprev }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button><button type="button" class="vw-b" aria-label="Obra siguiente" onClick="{{ vnext }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"></path></svg></button></div></div></dialog>
 </div>
 </template>
 <script src="runtime.js?v=18113da5"></script>
 <script>
 class Component extends DCLogic {
-  state = { s: 0, p: 0, mv: false, k: -1, v: 0, g: 0, n: 1, near: false, big: {} };
-  works = [[{"src": "img/movimiento.webp", "small": "img/movimiento-m.webp", "t": "Retrato", "m": "Título provisional", "alt": "Retrato en movimiento, con el rostro borroso", "r": 0.742}, {"src": "img/mano.webp", "small": "img/mano-m.webp", "t": "Mano", "m": "El poder silencioso de la gracia", "alt": "Palma de una mano cubierta de alfileres", "r": 0.706}, {"src": "img/raiz.webp", "small": "img/raiz-m.webp", "t": "Raíz", "m": "El poder silencioso de la gracia", "alt": "Raíz seca rodeada de aplicadores plásticos azules", "r": 1.7394}], [{"src": "img/hilos.webp", "small": "img/hilos-m.webp", "t": "Hilos", "m": "Instalación. Título provisional", "alt": "Hilos rojos que cuelgan de un encaje", "r": 0.6547}, {"src": "img/corse-platano.webp", "small": "img/corse-platano-m.webp", "t": "Con tensión, hojas", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé blanco con paisaje y hojas de plátano", "r": 1.0223}, {"src": "img/corse-ceiba.webp", "small": "img/corse-ceiba-m.webp", "t": "Con tensión, espinas", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé negro con espinas de árbol", "r": 1.0}, {"src": "img/corse-espiral.webp", "small": "img/corse-espiral-m.webp", "t": "Con tensión, espirales", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé marfil con espirales de tapones", "r": 1.0017}, {"src": "img/corse-dibujo.webp", "small": "img/corse-dibujo-m.webp", "t": "Con tensión, dibujos", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé marfil con dibujos infantiles", "r": 1.0017}], [{"src": "img/maquina.webp", "big": "img/maquina-g.webp", "small": "img/maquina-m.webp", "t": "Pensando en Conca", "m": "Punta seca. Taller en el Centro León", "alt": "Grabado de una máquina de coser", "r": 1.1818}, {"src": "img/punta-seca.webp", "big": "img/punta-seca-g.webp", "small": "img/punta-seca-m.webp", "t": "Espiral", "m": "Punta seca", "alt": "Grabado de líneas blancas en espiral", "r": 1.2327}], [{"src": "img/rastrillos.webp", "set": "img/rastrillos-640.webp 640w, img/rastrillos.webp 851w", "small": "img/rastrillos-m.webp", "t": "Momento de descanso", "m": "Playa de Bávaro. Fotografía digital", "alt": "Dos hombres con rastrillos en la playa", "r": 1.0, "f": 0.318, "z": 0.6}, {"src": "img/barco.webp", "set": "img/barco-640.webp 640w, img/barco-960.webp 960w, img/barco.webp 1200w", "big": "img/barco-g.webp", "small": "img/barco-m.webp", "t": "Puerto de Haina", "m": "Hacia 1999. Fotografía analógica", "alt": "Ferry visto junto al casco de otro barco", "r": 0.9952, "f": 0.444, "z": 0.66}, {"src": "img/proa.webp", "set": "img/proa-640.webp 640w, img/proa-960.webp 960w, img/proa.webp 1100w", "big": "img/proa-g.webp", "small": "img/proa-m.webp", "t": "Puerto de Haina", "m": "Hacia 1999. Fotografía analógica", "alt": "Proa de un barco amarrado con cuerdas", "r": 0.9952, "f": 0.81, "z": 0.575}, {"src": "img/arbol.webp", "set": "img/arbol-640.webp 640w, img/arbol.webp 960w", "big": "img/arbol-g.webp", "small": "img/arbol-m.webp", "t": "Árbol", "m": "Matanzas, Baní", "alt": "Árbol seco frente al mar", "r": 0.7497, "f": 0.743, "z": 0.66}]];
+  state = { s: 0, p: 0, mv: false, k: -1, v: 0, g: 0, n: 1, near: false, done: {} };
+  works = [[{"src": "img/movimiento.webp", "small": "img/movimiento-m.webp", "id": "retrato", "t": "Retrato", "m": "Título provisional", "alt": "Retrato en movimiento, con el rostro borroso", "r": 0.742}, {"src": "img/mano.webp", "small": "img/mano-m.webp", "id": "mano", "t": "Mano", "m": "El poder silencioso de la gracia", "alt": "Palma de una mano cubierta de alfileres", "r": 0.706}, {"src": "img/raiz.webp", "small": "img/raiz-m.webp", "id": "raiz", "t": "Raíz", "m": "El poder silencioso de la gracia", "alt": "Raíz seca rodeada de aplicadores plásticos azules", "r": 1.7394}], [{"src": "img/hilos.webp", "small": "img/hilos-m.webp", "id": "hilos", "t": "Hilos", "m": "Instalación. Título provisional", "alt": "Hilos rojos que cuelgan de un encaje", "r": 0.6547}, {"src": "img/corse-platano.webp", "small": "img/corse-platano-m.webp", "id": "con-tension-hojas", "t": "Con tensión, hojas", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé blanco con paisaje y hojas de plátano", "r": 1.0223}, {"src": "img/corse-ceiba.webp", "small": "img/corse-ceiba-m.webp", "id": "con-tension-espinas", "t": "Con tensión, espinas", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé negro con espinas de árbol", "r": 1.0}, {"src": "img/corse-espiral.webp", "small": "img/corse-espiral-m.webp", "id": "con-tension-espirales", "t": "Con tensión, espirales", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé marfil con espirales de tapones", "r": 1.0017}, {"src": "img/corse-dibujo.webp", "small": "img/corse-dibujo-m.webp", "id": "con-tension-dibujos", "t": "Con tensión, dibujos", "m": "Serie, 2026. Fotografía digital, 20 x 25 cm", "alt": "Corsé marfil con dibujos infantiles", "r": 1.0017}], [{"src": "img/maquina.webp", "big": "img/maquina-g.webp", "small": "img/maquina-m.webp", "id": "pensando-en-conca", "t": "Pensando en Conca", "m": "Punta seca. Taller en el Centro León", "alt": "Grabado de una máquina de coser", "r": 1.1818}, {"src": "img/punta-seca.webp", "big": "img/punta-seca-g.webp", "small": "img/punta-seca-m.webp", "id": "espiral", "t": "Espiral", "m": "Punta seca", "alt": "Grabado de líneas blancas en espiral", "r": 1.2327}], [{"src": "img/rastrillos.webp", "set": "img/rastrillos-640.webp 640w, img/rastrillos.webp 851w", "small": "img/rastrillos-m.webp", "id": "momento-de-descanso", "t": "Momento de descanso", "m": "Playa de Bávaro. Fotografía digital", "alt": "Dos hombres con rastrillos en la playa", "r": 1.0, "f": 0.318, "z": 0.6}, {"src": "img/barco.webp", "set": "img/barco-640.webp 640w, img/barco-960.webp 960w, img/barco.webp 1200w", "big": "img/barco-g.webp", "small": "img/barco-m.webp", "id": "puerto-de-haina", "t": "Puerto de Haina", "m": "Hacia 1999. Fotografía analógica", "alt": "Ferry visto junto al casco de otro barco", "r": 0.9952, "f": 0.444, "z": 0.66}, {"src": "img/proa.webp", "set": "img/proa-640.webp 640w, img/proa-960.webp 960w, img/proa.webp 1100w", "big": "img/proa-g.webp", "small": "img/proa-m.webp", "id": "puerto-de-haina-2", "t": "Puerto de Haina", "m": "Hacia 1999. Fotografía analógica", "alt": "Proa de un barco amarrado con cuerdas", "r": 0.9952, "f": 0.81, "z": 0.575}, {"src": "img/arbol.webp", "set": "img/arbol-640.webp 640w, img/arbol.webp 960w", "big": "img/arbol-g.webp", "small": "img/arbol-m.webp", "id": "arbol", "t": "Árbol", "m": "Matanzas, Baní", "alt": "Árbol seco frente al mar", "r": 0.7497, "f": 0.743, "z": 0.66}]];
   strip = { current: null };
   row = { current: null };
   line = { current: null };
@@ -157,9 +157,13 @@ class Component extends DCLogic {
   swiped() { const b = this.strip.current; return b && b.scrollWidth > b.clientWidth + 40; }
   // Chapter links use the page address, so they only run when the page is not inside a frame.
   top = window.self === window.top;
+  // #el-hilo opens a chapter, and #el-hilo/hilos opens a work of that chapter in the larger view.
   fromHash = () => {
-    const h = location.hash.slice(1), i = h ? this.slugs.indexOf(h) : 0;
-    if (i >= 0 && i !== this.state.s) { this.dlg.current?.close(); this.open(i, false); }
+    const [h, w] = location.hash.slice(1).split('/'), i = h ? this.slugs.indexOf(h) : 0, d = this.dlg.current; if (i < 0) return;
+    const n = w ? this.works[i].findIndex((q) => q.id === w) : -1;
+    if (n < 0 && d.open) d.close();
+    if (i !== this.state.s) this.open(i, false);
+    if (n >= 0) this.show(i, n, false);
   };
   componentDidMount() {
     if (!this.top) return;
@@ -168,9 +172,10 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { window.removeEventListener('popstate', this.fromHash); }
   names = ["A oscuras", "El hilo", "Punta seca", "Horizonte"];
+  name(t) { if (this.top) document.title = t + ' | Vilma Cabrera Pimentel'; }
   open(i, save = true) {
     if (save && this.top && location.hash.slice(1) !== this.slugs[i]) history.pushState(null, '', '#' + this.slugs[i]);
-    if (this.top) document.title = this.names[i] + ' | Vilma Cabrera Pimentel';
+    this.name(this.names[i]);
     this.setState({ p: this.state.s, s: i, n: 1, mv: true });
     // Bring the opened door into view, so its whole picture is the first thing seen.
     setTimeout(() => {
@@ -187,7 +192,8 @@ class Component extends DCLogic {
       const b = this.strip.current; if (!this.swiped()) return;
       const mid = b.scrollLeft + b.clientWidth / 2, d = [...b.querySelectorAll('.door')].map((e) => Math.abs(e.offsetLeft + e.offsetWidth / 2 - mid)), i = d.indexOf(Math.min(...d));
       if (i === this.state.s) return;
-      if (this.top) { history.replaceState(null, '', '#' + this.slugs[i]); document.title = this.names[i] + ' | Vilma Cabrera Pimentel'; }
+      if (this.top) history.replaceState(null, '', '#' + this.slugs[i]);
+      this.name(this.names[i]);
       this.setState({ p: this.state.s, s: i, n: 1, mv: true });
     }, 110);
   };
@@ -205,18 +211,34 @@ class Component extends DCLogic {
       if (d.indexOf(Math.min(...d)) !== this.state.k) this.setState({ k: -1 });
     }, 110);
   };
-  // Larger view: shows work i of chapter g. A sharper copy, where there is one, takes the picture's place as soon as it has loaded.
-  show(g, i) {
-    const q = this.works[g][i], d = this.dlg.current;
-    this.setState({ g, v: i, near: false });
-    if (q.big && !this.state.big[q.src]) { const im = new Image(); im.onload = () => this.setState({ big: { ...this.state.big, [q.src]: q.big } }); im.src = q.big; }
-    if (d && !d.open) d.showModal();
+  // Larger view: shows work i of chapter g. A small copy stands in until the picture has loaded, and a sharper one takes its place where there is one.
+  kept = {};
+  load(src, after) {
+    if (!src) return;
+    if (this.state.done[src]) return after?.();
+    const im = this.kept[src] ||= new Image();
+    if (after) im.addEventListener('load', after, { once: true });
+    if (!im.src) { im.addEventListener('load', () => this.setState({ done: { ...this.state.done, [src]: true } })); im.src = src; }
   }
+  show(g, i, save = true) {
+    const list = this.works[g], N = list.length, q = list[i], d = this.dlg.current, at = '#' + this.slugs[g] + '/' + q.id;
+    this.setState({ g, v: i, near: false });
+    this.load(q.src, () => [q.big, list[(i + 1) % N].src, list[(i + N - 1) % N].src].forEach((f) => this.load(f))); // then the ones next to it
+    // The Back button closes the larger view, because opening it is a step of its own. Going from work to work isn't.
+    if (this.top && save) { if (d.open) history.replaceState(history.state, '', at); else history.pushState({ view: true }, '', at); }
+    this.name(q.t); if (!d.open) { d.showModal(); if (!save) d.focus(); }
+  }
+  // Closed by its button, the Escape key or the Back button: address and title return to the chapter.
+  closed = () => {
+    this.name(this.names[this.state.s]);
+    if (!this.top || !location.hash.includes('/')) return;
+    if (history.state?.view) history.back(); else history.replaceState(null, '', '#' + this.slugs[this.state.s]);
+  };
   // Going closer: the point at x, y (in % of the window) stays where it is, and small pictures are enlarged less so that they stay sharp.
   at = [50, 50];
   aim(x, y) { const i = this.dlg.current.querySelector('.vw-i'), c = (n) => Math.max(0, Math.min(100, n)); this.at = [c(x), c(y)]; i.style.transformOrigin = this.at[0] + '% ' + this.at[1] + '%'; }
   closer(x = 50, y = 50) {
-    const i = this.dlg.current.querySelector('.vw-i'), fit = Math.min(i.clientWidth / i.naturalWidth, i.clientHeight / i.naturalHeight);
+    const i = this.dlg.current.querySelector('.vw-i'); if (!i.naturalWidth) return; const fit = Math.min(i.clientWidth / i.naturalWidth, i.clientHeight / i.naturalHeight);
     if (!this.state.near) { this.aim(x, y); i.style.setProperty('--zoom', Math.max(1.8, Math.min(3.2, 2.2 / fit)).toFixed(2)); }
     this.setState({ near: !this.state.near });
   }
@@ -232,7 +254,7 @@ class Component extends DCLogic {
       track: (e) => { const r = e.currentTarget, m = r.scrollLeft + r.clientWidth * 0.35, end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4; let j = 1; [...r.querySelectorAll('figure')].forEach((f, i) => { if (f.offsetLeft - r.offsetLeft <= m || end) j = i + 1; }); if (j !== n) this.setState({ n: j }); },
       sea: sea.map((w, i) => ({ ...w, zoom: zoom(i) })).slice(1),
       sheet: all.flatMap((w, g) => w.map((q, i) => ({ ...q, small: q.small || q.src, open: zoom(i, g) }))),
-      dlg: this.dlg, g: this.state.g, v: { ...q, src: this.state.big[q.src] || q.src, count: (v + 1) + ' de ' + N }, vprev: step(-1), vnext: step(1), vclose: () => this.dlg.current.close(),
+      dlg: this.dlg, g: this.state.g, v: { ...q, src: this.state.done[q.big] ? q.big : q.src, small: q.small || q.src, count: (v + 1) + ' de ' + N }, there: this.state.done[q.src] ? 'there' : '', closed: this.closed, vprev: step(-1), vnext: step(1), vclose: () => this.dlg.current.close(),
       near: near ? 'near' : '', close: near, closer: () => this.closer(), press: (e) => this.closer(...this.spot(e)),
       // While close, the picture follows the mouse, or is dragged with a finger. Otherwise a sideways swipe shows the next work.
       hold: (e) => { this.from = { x: e.clientX, y: e.clientY, at: this.at }; },
