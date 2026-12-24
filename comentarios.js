@@ -48,7 +48,7 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
   const find = (at) => { const [k, p] = at.split(':'); if (!/^\w*$/.test(k)) return null;
     let e = k ? document.querySelector(`[data-cap="${k}"], section[id="${k}"]`) : document.getElementById('app') || document.body;
     for (const i of p ? p.split('.') : []) e = e?.children[+i]; return e; };
-  const describe = (el) => { const a = anchorOf(el), f = el.closest('figure'), alt = el.localName === 'img' && el.alt, b = el.closest('button') || el, door = b.matches('.door') && 'Puerta ' + b.querySelector('.t').textContent;
+  const describe = (el) => { const a = anchorOf(el), f = el.closest('figure'), alt = el.localName === 'img' && el.alt, b = el.closest('button') || el, door = b.matches('.door, .ag-d') && 'Puerta ' + b.querySelector('.t').textContent;
     const txt = door || (!f && !alt && b.children.length < 4 && b.textContent.trim().replace(/\s+/g, ' '));
     return [a && CAPS[a.dataset.cap || a.id], f?.querySelector('strong')?.textContent || alt || (txt && (txt.length > 50 ? txt.slice(0, 50) + '…' : txt))].filter(Boolean).join(', ') || 'Página'; };
   const show = (n) => {
@@ -120,7 +120,7 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
         h('button', { textContent: 'Enviar por correo', onclick: () => { location.href = 'mailto:?subject=' + encodeURIComponent('Comentarios sobre la maqueta') + '&body=' + encodeURIComponent(message().replace(/\*/g, '').replace(/\n/g, '\r\n')); } }),
         h('button', { textContent: 'Copiar todo', onclick: copy }));
       ui.append(h('div', { className: 'card' }, h('h2', { textContent: shared ? 'Comentarios recibidos' : 'Tus comentarios' }),
-        h('p', { className: 'w', textContent: shared ? 'Los números muestran dónde va cada comentario.' : n ? 'Están guardados solo en este dispositivo. Envíalos cuando termines.' : 'Pulsa Comentar y toca lo que quieras cambiar, o añade un comentario general. Las imágenes y los títulos son provisionales, y las «obras reservadas» esperan tu autorización.' }),
+        h('p', { className: 'w', textContent: shared ? 'Los números muestran dónde va cada comentario.' : n ? 'Están guardados solo en este dispositivo. Envíalos cuando termines.' : 'Pulsa Comentar y toca lo que quieras cambiar, o añade un comentario general. Las imágenes y los títulos son provisionales. Tres obras esperan tu autorización y todavía no aparecen.' }),
         h('ol', {}, ...data.notes.map((c, i) => h('li', {}, h('div', { className: 'w', textContent: `${i + 1}. ${c.where || 'En general'}` }), h('div', { textContent: c.text }),
           h('div', { className: 'row' }, ...(c.at ? [h('button', { textContent: 'Ver', onclick: () => show(c) })] : []), ...(shared ? [] : [h('button', { textContent: 'Editar', onclick: () => edit(c) }), h('button', { textContent: 'Borrar', onclick: () => { data.notes.splice(i, 1); save(); render(); } })]))))),
         ...(shared ? [] : [h('div', { className: 'row', style: 'margin-bottom:12px' }, h('button', { textContent: 'Añadir comentario general', onclick: () => edit({ where: '', text: '' }) })), ...(n ? [send] : [])])));
