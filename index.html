@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Soy Vilma Cabrera Pimentel, artista visual dominicana. Esta es la maqueta de mi portafolio.">
 <link rel="icon" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono.png">
 <script>/* the open chapter's picture first */{const all={"": "img/movimiento-640.webp 640w, img/movimiento.webp 886w", "#el-hilo": "img/hilos-640.webp 640w, img/hilos.webp 766w", "#punta-seca": "img/punta-seca-640.webp 640w, img/punta-seca-960.webp 960w, img/punta-seca.webp 1320w", "#horizonte": "img/rastrillos-640.webp 640w, img/rastrillos.webp 851w"};document.head.insertAdjacentHTML('beforeend',`<link rel="preload" as="image" fetchpriority="high" imagesrcset="${all[location.hash]||all['']}" imagesizes="(max-width: 999px) min(82vw, 520px), 1400px">`)}</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/unbounded.woff2" crossorigin>
 <meta property="og:type" content="website">
@@ -205,7 +206,7 @@ class Component extends DCLogic {
     const { s, g } = this.state, low = window.scrollY > (document.documentElement.scrollHeight - window.innerHeight) / 2;
     const c = this.dlg.current.open ? this.walls[g] : low ? '#070605' : s === 3 ? '#DCD5E8' : this.walls[s];
     if (c === this.hue) return;
-    this.hue = c; document.documentElement.style.backgroundColor = c; document.querySelector('meta[name=theme-color]')?.setAttribute('content', c);
+    this.hue = c; document.body.style.backgroundColor = c; document.querySelector('meta[name=theme-color]')?.setAttribute('content', c);
   };
   componentDidUpdate() { this.tint(); }
   name(t) { if (this.top) document.title = t + ' | Vilma Cabrera Pimentel'; }
