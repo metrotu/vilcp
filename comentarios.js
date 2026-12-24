@@ -85,10 +85,12 @@ textarea{width:100%;min-height:96px;padding:10px;font:400 16px/1.4 system-ui,san
   // The larger view is a dialog, and only what is inside it can be used, so the tool moves in while it is open.
   const big = document.querySelector('dialog');
   if (big) new MutationObserver(() => { (big.open ? big : document.body).append(host); picking = false; render(); }).observe(big, { attributes: true, attributeFilter: ['open'] });
+  // Opened from Mis obras, the work may belong to another chapter than the open one. That chapter opens first, so that the pin stands on the work, or on the door that shows it.
   function noteBig() {
-    const room = document.querySelector('[data-cap]')?.dataset.cap, where = [CAPS[room], big.querySelector('strong')?.textContent].filter(Boolean).join(', '), el = named(where);
-    big.close(); (document.body).append(host);
-    edit({ at: el ? locate(el) : '', x: .5, y: .5, where, text: '' });
+    const g = big.className.match(/\bg(\d)/)[1], where = [CAPS['is' + g], big.querySelector('strong').textContent].join(', '), door = document.querySelectorAll('.door')[g];
+    const pin = () => { const el = named(where) || door, r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center' }); edit({ at: locate(el), x: .5, y: .5, where, text: '' }); };
+    big.close(); document.body.append(host);
+    if (document.querySelector(`[data-cap="is${g}"]`)) pin(); else setTimeout(() => { door.click(); setTimeout(pin, 250); }, 250);
   }
 
   function message() {
